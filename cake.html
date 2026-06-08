@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SalmaBakers — Crafted With Love & Sweetness</title>
+<meta name="description" content="SalmaBakers — Premium custom cakes, wedding cakes, birthday cakes & more. Crafted with love, delivered with elegance."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&family=Italiana&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #fdf6ee;
+    --cream2: #f9efe3;
+    --blush: #f2d9cb;
+    --rose: #d4937a;
+    --rose-deep: #b8725a;
+    --choco: #3d1f10;
+    --choco-mid: #6b3a22;
+    --choco-light: #9c5c38;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --beige: #ede0ce;
+    --white: #fff;
+    --text-dark: #2a1208;
+    --text-mid: #6b4c37;
+    --text-soft: #a07860;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  #cursor {
+    position: fixed; width: 14px; height: 14px;
+    background: var(--rose); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform .15s, opacity .3s;
+    mix-blend-mode: multiply;
+  }
+  #cursor-ring {
+    position: fixed; width: 40px; height: 40px;
+    border: 1.5px solid var(--rose-deep);
+    border-radius: 50%; pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform .35s cubic-bezier(.25,.46,.45,.94), opacity .3s;
+    opacity: .55;
+  }
+
+  /* LOADER */
+  #loader {
+    position: fixed; inset: 0; background: var(--choco);
+    z-index: 10000; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 24px;
+    transition: opacity .8s, visibility .8s;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-family: 'Italiana', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--cream);
+    letter-spacing: .25em;
+    animation: logoReveal 1.2s ease forwards;
+    opacity: 0;
+  }
+  .loader-bar {
+    width: 180px; height: 2px;
+    background: rgba(255,255,255,.15);
+    border-radius: 2px; overflow: hidden;
+  }
+  .loader-bar-fill {
+    height: 100%; width: 0; background: var(--gold);
+    animation: barFill 2s ease forwards .3s;
+  }
+  .loader-tagline {
+    font-family: 'Jost', sans-serif; font-weight: 200;
+    letter-spacing: .4em; font-size: .75rem;
+    color: var(--gold-light); text-transform: uppercase;
+    opacity: 0; animation: fadeUp .8s ease forwards 1s;
+  }
+  @keyframes logoReveal { to { opacity: 1; } }
+  @keyframes barFill { to { width: 100%; } }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+
+  /* PARTICLES */
+  #particles {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute; border-radius: 50%;
+    opacity: 0; animation: floatParticle linear infinite;
+  }
+  @keyframes floatParticle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: .6; }
+    90% { opacity: .3; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000; padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px; transition: background .4s, backdrop-filter .4s, box-shadow .4s;
+  }
+  nav.scrolled {
+    background: rgba(253,246,238,.92);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 4px 32px rgba(61,31,16,.08);
+  }
+  .nav-logo {
+    font-family: 'Italiana', serif;
+    font-size: 1.6rem; letter-spacing: .12em;
+    color: var(--choco); text-decoration: none;
+    transition: color .3s;
+  }
+  nav.scrolled .nav-logo { color: var(--choco); }
+  .nav-logo span { color: var(--rose); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-family: 'Jost', sans-serif; font-weight: 400;
+    font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--choco); text-decoration: none;
+    position: relative; padding-bottom: 3px;
+    transition: color .3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px; background: var(--rose);
+    transition: width .35s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a:hover { color: var(--rose-deep); }
+  .nav-order-btn {
+    background: var(--choco); color: var(--cream) !important;
+    padding: .45rem 1.2rem !important; border-radius: 50px;
+    transition: background .3s !important;
+  }
+  .nav-order-btn:hover { background: var(--rose-deep) !important; }
+  .nav-order-btn::after { display: none !important; }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 1.5px;
+    background: var(--choco); transition: .3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  .mobile-menu {
+    display: none; position: fixed; top: 72px; left: 0; right: 0;
+    background: rgba(253,246,238,.97); backdrop-filter: blur(20px);
+    padding: 2rem 5%; flex-direction: column; gap: 1.5rem;
+    box-shadow: 0 20px 60px rgba(61,31,16,.12);
+    transform: translateY(-20px); opacity: 0;
+    transition: transform .35s, opacity .35s;
+  }
+  .mobile-menu.open { transform: translateY(0); opacity: 1; }
+  .mobile-menu a {
+    font-family: 'Jost', sans-serif; font-size: 1.1rem;
+    color: var(--choco); text-decoration: none; letter-spacing: .1em;
+    padding: .5rem 0; border-bottom: 1px solid var(--beige);
+  }
+
+  /* HERO */
+  #hero {
+    position: relative; height: 100vh; min-height: 600px;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--blush) 40%, var(--cream2) 100%);
+  }
+  .hero-texture {
+    position: absolute; inset: 0; opacity: .04;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233d1f10' fill-opacity='1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 5%; max-width: 700px;
+    animation: heroReveal 1.2s ease .3s both;
+  }
+  @keyframes heroReveal {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: none; }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(255,255,255,.7); backdrop-filter: blur(12px);
+    border: 1px solid var(--gold-light); border-radius: 50px;
+    padding: .35rem 1rem; margin-bottom: 2rem;
+    font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--choco-light); font-weight: 500;
+  }
+  .hero-badge::before { content: '✦'; color: var(--gold); }
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--choco); margin-bottom: 1.5rem;
+  }
+  .hero-h1 em {
+    font-style: italic; color: var(--rose);
+    font-weight: 400;
+  }
+  .hero-sub {
+    font-size: 1rem; font-weight: 300; line-height: 1.8;
+    color: var(--text-mid); max-width: 480px;
+    margin-bottom: 2.5rem; letter-spacing: .02em;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--choco);
+    color: var(--cream);
+    padding: .85rem 2rem;
+    border-radius: 50px; border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+    text-decoration: none; cursor: none;
+    transition: background .3s, transform .2s, box-shadow .3s;
+    box-shadow: 0 8px 32px rgba(61,31,16,.2);
+  }
+  .btn-primary:hover {
+    background: var(--rose-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(184,114,90,.3);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--choco);
+    padding: .85rem 2rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--choco);
+    font-family: 'Jost', sans-serif;
+    font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+    text-decoration: none; cursor: none;
+    transition: .3s;
+  }
+  .btn-secondary:hover {
+    background: var(--choco); color: var(--cream);
+    transform: translateY(-2px);
+  }
+  .hero-visual {
+    position: absolute; right: -2%; top: 50%;
+    transform: translateY(-50%);
+    width: clamp(340px, 50vw, 680px);
+    animation: heroImgReveal 1.4s ease .6s both;
+  }
+  @keyframes heroImgReveal {
+    from { opacity: 0; transform: translateY(-40%) scale(.95); }
+    to { opacity: 1; transform: translateY(-50%) scale(1); }
+  }
+  .hero-cake-img {
+    width: 100%; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    object-fit: cover; aspect-ratio: 1;
+    box-shadow: 0 40px 100px rgba(61,31,16,.25);
+    filter: saturate(1.1) contrast(1.02);
+  }
+  .hero-floating-el {
+    position: absolute; animation: floatEl 4s ease-in-out infinite alternate;
+    filter: drop-shadow(0 8px 20px rgba(61,31,16,.15));
+    font-size: 2rem;
+  }
+  @keyframes floatEl {
+    from { transform: translateY(0) rotate(-5deg); }
+    to { transform: translateY(-18px) rotate(5deg); }
+  }
+  .fe1 { top: 18%; left: 44%; animation-delay: 0s; font-size: 2.5rem; }
+  .fe2 { top: 72%; left: 40%; animation-delay: .8s; font-size: 1.6rem; }
+  .fe3 { top: 25%; right: 8%; animation-delay: 1.5s; font-size: 3rem; }
+  .fe4 { top: 68%; right: 10%; animation-delay: .4s; font-size: 2rem; }
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 5%;
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    animation: fadeUp .8s ease 2s both;
+  }
+  .scroll-hint span {
+    font-size: .65rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%,100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(.5); opacity: .3; }
+  }
+
+  /* SECTIONS GENERAL */
+  section { position: relative; z-index: 1; }
+  .section-label {
+    font-size: .68rem; letter-spacing: .4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .75rem; font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300; line-height: 1.15;
+    color: var(--choco);
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+  .section-sub {
+    font-size: .92rem; font-weight: 300; line-height: 1.9;
+    color: var(--text-mid); margin-top: 1rem; max-width: 520px;
+  }
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--choco); padding: 1.1rem 0; overflow: hidden;
+    position: relative; z-index: 2;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; white-space: nowrap;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-track span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; letter-spacing: .1em;
+    color: var(--cream); font-style: italic; font-weight: 300;
+  }
+  .marquee-track .dot { color: var(--gold); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* CATEGORIES */
+  #cakes { padding: 7rem 5%; }
+  .cat-tabs {
+    display: flex; gap: .75rem; flex-wrap: wrap;
+    margin: 3rem 0 2.5rem;
+  }
+  .cat-btn {
+    padding: .5rem 1.3rem; border-radius: 50px;
+    border: 1.5px solid var(--beige);
+    background: transparent;
+    font-family: 'Jost', sans-serif; font-size: .75rem;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--text-mid); cursor: none;
+    transition: .3s;
+  }
+  .cat-btn:hover, .cat-btn.active {
+    background: var(--choco); border-color: var(--choco);
+    color: var(--cream);
+  }
+  .cakes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.8rem;
+  }
+  .cake-card {
+    background: var(--white); border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(61,31,16,.07);
+    transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s;
+    cursor: none;
+    position: relative;
+  }
+  .cake-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(61,31,16,.14);
+  }
+  .cake-img-wrap {
+    position: relative; overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+  .cake-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .6s cubic-bezier(.25,.46,.45,.94);
+  }
+  .cake-card:hover .cake-img-wrap img { transform: scale(1.07); }
+  .cake-badge {
+    position: absolute; top: .85rem; left: .85rem;
+    background: var(--choco); color: var(--cream);
+    font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+    padding: .28rem .7rem; border-radius: 50px;
+    font-weight: 500;
+  }
+  .cake-badge.fresh { background: var(--rose-deep); }
+  .cake-badge.trending { background: var(--gold); color: var(--choco); }
+  .cake-body { padding: 1.4rem; }
+  .cake-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 500;
+    color: var(--choco); margin-bottom: .4rem;
+  }
+  .cake-desc {
+    font-size: .8rem; color: var(--text-soft);
+    line-height: 1.7; margin-bottom: 1rem;
+  }
+  .cake-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cake-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--rose-deep); font-weight: 600;
+  }
+  .cake-order-btn {
+    background: var(--cream2); border: 1.5px solid var(--beige);
+    color: var(--choco); padding: .4rem 1rem; border-radius: 50px;
+    font-size: .72rem; letter-spacing: .15em; text-transform: uppercase;
+    cursor: none; transition: .3s; text-decoration: none;
+  }
+  .cake-order-btn:hover { background: var(--choco); color: var(--cream); border-color: var(--choco); }
+  .cake-stars {
+    display: flex; gap: 2px; margin-bottom: .5rem;
+  }
+  .cake-stars span { color: var(--gold); font-size: .8rem; }
+
+  /* FEATURED */
+  #featured {
+    background: var(--choco); padding: 7rem 5%;
+    position: relative; overflow: hidden;
+  }
+  #featured::before {
+    content: ''; position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,169,110,.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  #featured .section-label { color: var(--gold-light); }
+  #featured .section-title { color: var(--cream); }
+  #featured .section-title em { color: var(--gold); }
+  .featured-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; margin-top: 4rem;
+  }
+  .featured-img-wrap {
+    position: relative; border-radius: 28px; overflow: hidden;
+  }
+  .featured-img-wrap img {
+    width: 100%; border-radius: 28px; object-fit: cover;
+    aspect-ratio: 1; filter: saturate(1.1);
+    box-shadow: 0 30px 80px rgba(0,0,0,.4);
+    transition: transform .6s;
+  }
+  .featured-img-wrap:hover img { transform: scale(1.03); }
+  .featured-ribbon {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: var(--gold); color: var(--choco);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic; padding: .5rem 1rem;
+    border-radius: 50px; font-weight: 600;
+  }
+  .featured-info { color: var(--cream); }
+  .featured-week {
+    font-size: .7rem; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .featured-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;
+    line-height: 1.2; margin-bottom: 1.2rem;
+  }
+  .featured-name em { font-style: italic; color: var(--gold); }
+  .featured-desc {
+    font-size: .9rem; font-weight: 300; line-height: 1.9;
+    color: rgba(253,246,238,.7); margin-bottom: 2rem;
+  }
+  .featured-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--gold); font-weight: 400;
+    margin-bottom: 1.5rem;
+  }
+  .featured-tags {
+    display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem;
+  }
+  .featured-tag {
+    background: rgba(253,246,238,.1); border: 1px solid rgba(253,246,238,.2);
+    padding: .28rem .8rem; border-radius: 50px;
+    font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+    color: rgba(253,246,238,.7);
+  }
+
+  /* GALLERY */
+  #gallery { padding: 7rem 5%; }
+  .gallery-grid {
+    columns: 3; column-gap: 1.2rem; margin-top: 3.5rem;
+  }
+  .gallery-item {
+    break-inside: avoid; margin-bottom: 1.2rem;
+    border-radius: 16px; overflow: hidden;
+    position: relative; cursor: none;
+  }
+  .gallery-item img {
+    width: 100%; display: block;
+    transition: transform .5s cubic-bezier(.25,.46,.45,.94), filter .4s;
+    border-radius: 16px;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.05); filter: brightness(1.05) saturate(1.1);
+  }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(61,31,16,.65) 0%, transparent 60%);
+    opacity: 0; transition: opacity .4s;
+    display: flex; align-items: flex-end; padding: 1.2rem;
+    border-radius: 16px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--cream); font-style: italic;
+  }
+
+  /* LIGHTBOX */
+  #lightbox {
+    position: fixed; inset: 0; background: rgba(30,10,5,.92);
+    z-index: 9000; display: none; align-items: center; justify-content: center;
+    backdrop-filter: blur(8px);
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 90vw; max-height: 88vh;
+    border-radius: 20px; box-shadow: 0 40px 100px rgba(0,0,0,.6);
+    animation: lbReveal .4s ease;
+  }
+  @keyframes lbReveal {
+    from { opacity:0; transform:scale(.9); }
+    to { opacity:1; transform:scale(1); }
+  }
+  #lb-close {
+    position: absolute; top: 2rem; right: 2rem;
+    font-size: 2rem; color: var(--cream); cursor: none;
+    background: rgba(255,255,255,.15); border: none;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(10px); transition: background .3s;
+  }
+  #lb-close:hover { background: var(--rose); }
+
+  /* PROCESS */
+  #process { padding: 7rem 5%; background: var(--cream2); }
+  .process-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem; margin-top: 4rem;
+  }
+  .process-step {
+    text-align: center; padding: 2.5rem 1.5rem;
+    background: var(--white); border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(61,31,16,.06);
+    transition: transform .3s, box-shadow .3s;
+    position: relative;
+  }
+  .process-step:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(61,31,16,.12); }
+  .process-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300;
+    color: var(--gold-light); line-height: 1;
+    margin-bottom: .5rem;
+  }
+  .process-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .process-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 500; color: var(--choco);
+    margin-bottom: .75rem;
+  }
+  .process-desc { font-size: .82rem; line-height: 1.8; color: var(--text-soft); }
+
+  /* REVIEWS */
+  #reviews { padding: 7rem 5%; }
+  .reviews-carousel {
+    position: relative; margin-top: 4rem; overflow: hidden;
+  }
+  .reviews-track {
+    display: flex; gap: 1.5rem;
+    transition: transform .6s cubic-bezier(.25,.46,.45,.94);
+  }
+  .review-card {
+    min-width: 340px; max-width: 340px;
+    background: var(--white); border-radius: 24px;
+    padding: 2rem; box-shadow: 0 4px 24px rgba(61,31,16,.07);
+    flex-shrink: 0; position: relative;
+  }
+  .review-card::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; color: var(--blush); line-height: 1;
+    position: absolute; top: .5rem; left: 1.2rem;
+    font-weight: 300;
+  }
+  .review-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+  .review-stars span { color: var(--gold); }
+  .review-text {
+    font-size: .88rem; line-height: 1.85;
+    color: var(--text-mid); margin-bottom: 1.5rem; font-style: italic;
+  }
+  .review-author { display: flex; align-items: center; gap: .85rem; }
+  .review-avatar {
+    width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--blush);
+  }
+  .review-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600; font-size: 1rem; color: var(--choco);
+  }
+  .review-date { font-size: .72rem; color: var(--text-soft); }
+  .carousel-controls {
+    display: flex; gap: 1rem; margin-top: 2.5rem; align-items: center;
+  }
+  .carousel-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 1.5px solid var(--beige); background: transparent;
+    cursor: none; transition: .3s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: var(--choco);
+  }
+  .carousel-btn:hover { background: var(--choco); color: var(--cream); border-color: var(--choco); }
+
+  /* ABOUT */
+  #about {
+    padding: 7rem 5%;
+    background: linear-gradient(180deg, var(--cream2) 0%, var(--cream) 100%);
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center; margin-top: 3rem;
+  }
+  .about-img-collage { position: relative; }
+  .about-img-main {
+    width: 78%; border-radius: 24px; object-fit: cover;
+    aspect-ratio: 3/4; box-shadow: 0 24px 64px rgba(61,31,16,.18);
+    filter: saturate(1.05);
+  }
+  .about-img-secondary {
+    position: absolute; bottom: -3rem; right: 0;
+    width: 48%; border-radius: 18px; object-fit: cover;
+    aspect-ratio: 4/5; border: 6px solid var(--cream);
+    box-shadow: 0 16px 40px rgba(61,31,16,.14);
+  }
+  .about-text .section-sub { max-width: none; }
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-style: italic; font-weight: 300;
+    color: var(--choco); line-height: 1.6;
+    border-left: 3px solid var(--rose);
+    padding-left: 1.5rem; margin: 2rem 0;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .about-stat { text-align: center; }
+  .about-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 600; color: var(--rose-deep);
+    line-height: 1;
+  }
+  .about-stat-label {
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--text-soft); margin-top: .4rem;
+  }
+
+  /* CONTACT */
+  #contact {
+    padding: 7rem 5%;
+    background: var(--choco); position: relative; overflow: hidden;
+  }
+  #contact::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  #contact .section-label { color: var(--gold-light); }
+  #contact .section-title { color: var(--cream); }
+  #contact .section-title em { color: var(--gold); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 4rem; position: relative;
+  }
+  .contact-info { color: var(--cream); }
+  .contact-info p {
+    font-size: .92rem; font-weight: 300; line-height: 1.9;
+    color: rgba(253,246,238,.7); margin-bottom: 2.5rem;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px; margin-bottom: .85rem;
+    text-decoration: none; color: var(--cream);
+    transition: background .3s;
+  }
+  .contact-item:hover { background: rgba(255,255,255,.1); }
+  .contact-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .ci-wa { background: #25D366; }
+  .ci-ig { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+  .ci-phone { background: var(--rose-deep); }
+  .ci-email { background: var(--choco-light); }
+  .contact-item-text { display: flex; flex-direction: column; }
+  .contact-item-label {
+    font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+    color: rgba(253,246,238,.5);
+  }
+  .contact-item-value { font-size: .9rem; }
+  .contact-form {
+    background: rgba(255,255,255,.06);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 24px; padding: 2.5rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: .72rem;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(253,246,238,.6); margin-bottom: .5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: .85rem 1rem;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 12px; color: var(--cream);
+    font-family: 'Jost', sans-serif; font-size: .88rem;
+    outline: none; transition: border .3s, background .3s;
+    cursor: none;
+  }
+  .form-group select option { background: var(--choco); }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(253,246,238,.35); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    width: 100%; padding: 1rem; background: var(--gold);
+    border: none; border-radius: 50px;
+    font-family: 'Jost', sans-serif; font-size: .8rem;
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--choco); font-weight: 600; cursor: none;
+    transition: .3s; margin-top: .5rem;
+  }
+  .form-submit:hover { background: var(--cream); transform: translateY(-2px); }
+  .map-embed {
+    margin-top: 2rem; border-radius: 18px; overflow: hidden;
+    height: 220px; border: 1px solid rgba(255,255,255,.1);
+  }
+  .map-embed iframe { width: 100%; height: 100%; border: 0; filter: grayscale(.3) contrast(1.1); }
+
+  /* FOOTER */
+  footer {
+    background: #1a0a04; padding: 4rem 5% 2rem;
+    position: relative; overflow: hidden;
+  }
+  footer::before {
+    content: 'SalmaBakers';
+    font-family: 'Italiana', serif;
+    font-size: 10rem; font-weight: 400;
+    color: rgba(201,169,110,.04);
+    position: absolute; bottom: -1rem; left: 50%;
+    transform: translateX(-50%); white-space: nowrap;
+    pointer-events: none;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand-name {
+    font-family: 'Italiana', serif; font-size: 1.8rem;
+    color: var(--cream); letter-spacing: .1em; margin-bottom: 1rem;
+  }
+  .footer-brand-name span { color: var(--gold); }
+  .footer-tagline {
+    font-size: .82rem; line-height: 1.8; font-weight: 300;
+    color: rgba(253,246,238,.5); margin-bottom: 1.5rem;
+  }
+  .footer-social { display: flex; gap: .75rem; }
+  .footer-social a {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; text-decoration: none;
+    transition: .3s;
+  }
+  .footer-social a:hover { background: var(--gold); border-color: var(--gold); }
+  .footer-col-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 500; color: var(--cream);
+    letter-spacing: .05em; margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .footer-col ul a {
+    font-size: .8rem; color: rgba(253,246,238,.45);
+    text-decoration: none; transition: color .3s; letter-spacing: .04em;
+  }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.06);
+    padding-top: 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p {
+    font-size: .75rem; color: rgba(253,246,238,.3);
+    letter-spacing: .05em;
+  }
+  .footer-love {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; color: var(--gold);
+  }
+
+  /* MUSIC TOGGLE */
+  #music-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 800;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--choco); border: 2px solid var(--gold);
+    color: var(--cream); font-size: 1.2rem; cursor: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(61,31,16,.3);
+    transition: .3s;
+    animation: fadeUp .8s ease 2.5s both;
+  }
+  #music-btn:hover { background: var(--rose-deep); transform: scale(1.05); }
+  #music-btn.playing { animation: musicPulse 1.5s ease-in-out infinite; }
+  @keyframes musicPulse {
+    0%,100% { box-shadow: 0 8px 24px rgba(184,114,90,.3); }
+    50% { box-shadow: 0 8px 40px rgba(184,114,90,.6); }
+  }
+
+  /* WHATSAPP FLOAT */
+  #wa-float {
+    position: fixed; bottom: 2rem; left: 2rem; z-index: 800;
+    width: 54px; height: 54px; border-radius: 50%;
+    background: #25D366; border: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(37,211,102,.4);
+    transition: .3s;
+    animation: fadeUp .8s ease 2.5s both;
+  }
+  #wa-float:hover { transform: scale(1.08); box-shadow: 0 12px 36px rgba(37,211,102,.5); }
+
+  /* GLOW EFFECT */
+  #mouse-glow {
+    position: fixed; width: 300px; height: 300px;
+    border-radius: 50%; pointer-events: none; z-index: 0;
+    background: radial-gradient(circle, rgba(212,147,122,.12) 0%, transparent 70%);
+    transform: translate(-50%,-50%);
+    transition: left .4s ease, top .4s ease;
+  }
+
+  /* MEDIA QUERIES */
+  @media (max-width: 1024px) {
+    .featured-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    body { cursor: auto; }
+    #cursor, #cursor-ring, #mouse-glow { display: none; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+    .hero-visual { display: none; }
+    .hero-content { max-width: 100%; }
+    .gallery-grid { columns: 2; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img-secondary { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .about-stats { grid-template-columns: repeat(3,1fr); }
+    .fe3, .fe4 { display: none; }
+  }
+  @media (max-width: 480px) {
+    .gallery-grid { columns: 1; }
+    .hero-btns { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="mouse-glow"></div>
+<div id="particles"></div>
+
+<div id="loader">
+  <div class="loader-logo">SalmaBakers</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-tagline">Crafted With Love & Sweetness</div>
+</div>
+
+<a id="wa-float" href="https://wa.me/message/order" target="_blank" title="Order on WhatsApp">🤍</a>
+<button id="music-btn" title="Toggle ambiance music">🎵</button>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">Salma<span>Bakers</span></a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#cakes">Cakes</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-order-btn">Order Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMobile()">Home</a>
+  <a href="#cakes" onclick="closeMobile()">Cakes</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#contact" onclick="closeMobile()">Order Now</a>
+</div>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Freshly Baked · Crafted With Love</div>
+    <h1 class="hero-h1">Crafted With<br><em>Love &amp; Sweetness</em></h1>
+    <p class="hero-sub">Every cake tells a story — yours begins here. Handcrafted luxury cakes for your most precious moments.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Order Now</a>
+      <a href="#cakes" class="btn-secondary">Explore Cakes</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img class="hero-cake-img"
+      src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=800&q=85"
+      alt="Premium luxury cake by SalmaBakers"/>
+  </div>
+  <div class="hero-floating-el fe1">🎂</div>
+  <div class="hero-floating-el fe2">🌸</div>
+  <div class="hero-floating-el fe3">✨</div>
+  <div class="hero-floating-el fe4">🍓</div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Birthday Cakes</span><span class="dot">✦</span>
+    <span>Wedding Cakes</span><span class="dot">✦</span>
+    <span>Custom Designs</span><span class="dot">✦</span>
+    <span>Chocolate Cakes</span><span class="dot">✦</span>
+    <span>Bento Cakes</span><span class="dot">✦</span>
+    <span>Cupcakes</span><span class="dot">✦</span>
+    <span>Occasion Cakes</span><span class="dot">✦</span>
+    <span>Crafted with Love</span><span class="dot">✦</span>
+    <span>Birthday Cakes</span><span class="dot">✦</span>
+    <span>Wedding Cakes</span><span class="dot">✦</span>
+    <span>Custom Designs</span><span class="dot">✦</span>
+    <span>Chocolate Cakes</span><span class="dot">✦</span>
+    <span>Bento Cakes</span><span class="dot">✦</span>
+    <span>Cupcakes</span><span class="dot">✦</span>
+    <span>Occasion Cakes</span><span class="dot">✦</span>
+    <span>Crafted with Love</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<section id="cakes">
+  <div class="reveal">
+    <p class="section-label">Our Collection</p>
+    <h2 class="section-title">Every Cake, <em>A Masterpiece</em></h2>
+    <p class="section-sub">From delicate bento cakes to grand wedding tiers — each creation is baked fresh, decorated with artistry, and made to impress.</p>
+  </div>
+  <div class="cat-tabs">
+    <button class="cat-btn active" onclick="filterCakes('all',this)">All</button>
+    <button class="cat-btn" onclick="filterCakes('birthday',this)">Birthday</button>
+    <button class="cat-btn" onclick="filterCakes('wedding',this)">Wedding</button>
+    <button class="cat-btn" onclick="filterCakes('chocolate',this)">Chocolate</button>
+    <button class="cat-btn" onclick="filterCakes('bento',this)">Bento</button>
+    <button class="cat-btn" onclick="filterCakes('cupcakes',this)">Cupcakes</button>
+    <button class="cat-btn" onclick="filterCakes('custom',this)">Custom</button>
+  </div>
+  <div class="cakes-grid" id="cakesGrid"></div>
+</section>
+
+<section id="featured">
+  <div class="reveal">
+    <p class="section-label">Spotlight</p>
+    <h2 class="section-title">Featured <em>Cake of the Week</em></h2>
+  </div>
+  <div class="featured-grid">
+    <div class="featured-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=700&q=85" alt="Featured Cake"/>
+      <div class="featured-ribbon">⭐ Chef's Pick</div>
+    </div>
+    <div class="featured-info reveal">
+      <p class="featured-week">This Week's Favourite</p>
+      <h3 class="featured-name">Rose Garden<br><em>Signature Cake</em></h3>
+      <p class="featured-desc">A delicate four-layer vanilla sponge laced with rosewater cream, topped with handcrafted sugar roses and edible gold leaf. A true celebration of elegance and flavour.</p>
+      <div class="featured-price">From ₹950</div>
+      <div class="featured-tags">
+        <span class="featured-tag">Vanilla Bean</span>
+        <span class="featured-tag">Rosewater</span>
+        <span class="featured-tag">Edible Gold</span>
+        <span class="featured-tag">4 Layers</span>
+        <span class="featured-tag">Custom Size</span>
+      </div>
+      <a href="#contact" class="btn-primary">Order This Cake</a>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div style="text-align:center" class="reveal">
+    <p class="section-label">Instagram Feed</p>
+    <h2 class="section-title">Cakes from <em>Our Instagram</em></h2>
+    <p class="section-sub" style="margin:1rem auto 0">A peek at cake creations shared on @_salma_cake_baker — all presented in a beautiful feed.</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <div style="text-align:center;margin-top:3rem" class="reveal">
+    <a href="https://www.instagram.com/_salma_cake_baker" target="_blank" class="btn-secondary">
+      View on Instagram ↗
+    </a>
+  </div>
+</section>
+
+<div id="lightbox">
+  <button id="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lb-img" src="" alt="Cake preview"/>
+</div>
+
+<section id="process">
+  <div style="text-align:center" class="reveal">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title">Your Cake, <em>Your Way</em></h2>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="process-num">01</div>
+      <div class="process-icon">💬</div>
+      <h4 class="process-title">Tell Us Your Dream</h4>
+      <p class="process-desc">Share your vision via WhatsApp or our contact form — theme, flavour, size, and date.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-num">02</div>
+      <div class="process-icon">🎨</div>
+      <h4 class="process-title">We Design It</h4>
+      <p class="process-desc">Our baker sketches a custom design and shares a preview for your approval.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-num">03</div>
+      <div class="process-icon">🧁</div>
+      <h4 class="process-title">Baked Fresh</h4>
+      <p class="process-desc">Your cake is baked from scratch using premium ingredients on your chosen date.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-num">04</div>
+      <div class="process-icon">🎁</div>
+      <h4 class="process-title">Delivered With Love</h4>
+      <p class="process-desc">Beautifully packaged and delivered to your door — ready to make memories.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="reveal">
+    <p class="section-label">Kind Words</p>
+    <h2 class="section-title">Our Happy <em>Customers</em></h2>
+  </div>
+  <div class="reviews-carousel">
+    <div class="reviews-track" id="reviewsTrack"></div>
+  </div>
+  <div class="carousel-controls">
+    <button class="carousel-btn" onclick="moveCarousel(-1)">←</button>
+    <button class="carousel-btn" onclick="moveCarousel(1)">→</button>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-collage reveal">
+      <img class="about-img-main"
+        src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?w=600&q=85"
+        alt="SalmaBakers kitchen"/>
+      <img class="about-img-secondary"
+        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=85"
+        alt="Cake decoration"/>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Baked With <em>Passion</em></h2>
+      <blockquote class="about-quote">"Every cake I make carries a piece of my heart. It's not just dessert — it's a memory waiting to happen."</blockquote>
+      <p class="section-sub">SalmaBakers was born from a deep love of creating something beautiful that also tastes extraordinary. What began as baking for family and close friends grew into a beloved boutique brand, where every cake is custom-crafted, every flavour is intentional, and every delivery is made with pride.</p>
+      <p class="section-sub" style="margin-top:.75rem">We believe in quality over quantity — which is why we take limited orders each week to ensure every cake receives the attention and artistry it deserves.</p>
+      <div class="about-stats">
+        <div class="about-stat">
+          <div class="about-stat-num">500+</div>
+          <div class="about-stat-label">Cakes Made</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">98%</div>
+          <div class="about-stat-label">Happy Clients</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">5★</div>
+          <div class="about-stat-label">Average Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div style="position:relative;z-index:1">
+    <div class="reveal" style="text-align:center;margin-bottom:0">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Let's Create Your <em>Perfect Cake</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>Ready to order or have a question? Reach out through any of the channels below — we'd love to bring your cake vision to life.</p>
+        <a href="https://wa.me/message/order" target="_blank" class="contact-item">
+          <div class="contact-icon ci-wa">💬</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">WhatsApp</span>
+            <span class="contact-item-value">Order via WhatsApp</span>
+          </div>
+        </a>
+        <a href="https://www.instagram.com/_salma_cake_baker?igsh=ajgzZW1uYzgwaXZz" target="_blank" class="contact-item">
+          <div class="contact-icon ci-ig">📷</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">Instagram</span>
+            <span class="contact-item-value">@_salma_cake_baker</span>
+          </div>
+        </a>
+        <a href="tel:+1234567890" class="contact-item">
+          <div class="contact-icon ci-phone">📞</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">Phone</span>
+            <span class="contact-item-value">Call to Order</span>
+          </div>
+        </a>
+        <a href="mailto:hello@salmabakers.com" class="contact-item">
+          <div class="contact-icon ci-email">✉️</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">Email</span>
+            <span class="contact-item-value">hello@salmabakers.com</span>
+          </div>
+        </a>
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.8!2d-122.4194!3d37.7749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM!5e0!3m2!1sen!2sus!4v1"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Salma Al-Baker"/>
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" placeholder="+91 98765 43210"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Cake Type</label>
+          <select>
+            <option value="">Select cake type</option>
+            <option>Birthday Cake</option>
+            <option>Wedding Cake</option>
+            <option>Bento Cake</option>
+            <option>Chocolate Cake</option>
+            <option>Cupcakes</option>
+            <option>Custom Design</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Event Date</label>
+            <input type="date"/>
+          </div>
+          <div class="form-group">
+            <label>Number of Servings</label>
+            <input type="text" placeholder="e.g. 20-30 people"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your Vision</label>
+          <textarea placeholder="Tell us about your dream cake — theme, colours, flavours, special details..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm(this)">✦ Send My Order Request</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Salma<span>Bakers</span></div>
+      <p class="footer-tagline">Handcrafted luxury cakes made with the finest ingredients and overflowing with love. Every slice tells a story.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/_salma_cake_baker?igsh=ajgzZW1uYzgwaXZz" target="_blank">📷</a>
+        <a href="https://wa.me/" target="_blank">💬</a>
+        <a href="mailto:hello@salmabakers.com">✉️</a>
+        <a href="tel:+1234567890">📞</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Explore</div>
+      <ul>
+        <li><a href="#cakes">Our Cakes</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#process">How It Works</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Cakes</div>
+      <ul>
+        <li><a href="#cakes">Birthday Cakes</a></li>
+        <li><a href="#cakes">Wedding Cakes</a></li>
+        <li><a href="#cakes">Bento Cakes</a></li>
+        <li><a href="#cakes">Cupcakes</a></li>
+        <li><a href="#cakes">Custom Cakes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <ul>
+        <li><a href="https://wa.me/">WhatsApp Order</a></li>
+        <li><a href="https://www.instagram.com/_salma_cake_baker">Instagram DM</a></li>
+        <li><a href="mailto:hello@salmabakers.com">Email Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 SalmaBakers. All rights reserved.</p>
+    <p class="footer-love">Made with love by SalmaBakers 🎂</p>
+  </div>
+</footer>
+
+<script>
+const cakes = [
+  {
+    id:1, name:"Rosette Dream Cake",
+    desc:"Lush buttercream rosettes in soft blush & ivory, vanilla bean sponge with raspberry jam filling.",
+    price:"From ₹750", img:"https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=500&q=80",
+    badge:"Bestseller", badgeClass:"trending", cat:"birthday", stars:5
+  },
+  {
+    id:2, name:"Tiered Wedding Elegance",
+    desc:"Two-tier semi-naked cake adorned with fresh florals and edible gold drizzle.",
+    price:"From ₹1,500", img:"https://images.unsplash.com/photo-1519869325930-281384150729?w=500&q=80",
+    badge:"Wedding", badgeClass:"", cat:"wedding", stars:5
+  },
+  {
+    id:3, name:"Dark Choco Ganache",
+    desc:"Rich dark chocolate fudge cake with mirror glaze and salted caramel drip.",
+    price:"From ₹800", img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80",
+    badge:"🔥 Popular", badgeClass:"fresh", cat:"chocolate", stars:5
+  },
+  {
+    id:4, name:"Bento Blush Cake",
+    desc:"Adorable single-serving bento cake in pastel pink with cute fondant topper.",
+    price:"From ₹350", img:"https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=500&q=80",
+    badge:"Trending", badgeClass:"trending", cat:"bento", stars:5
+  },
+  {
+    id:5, name:"Strawberry Dream Cupcakes",
+    desc:"Fluffy vanilla cupcakes topped with fresh strawberry cream and sprinkles.",
+    price:"From ₹80 each", img:"https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=500&q=80",
+    badge:"New", badgeClass:"fresh", cat:"cupcakes", stars:4
+  },
+  {
+    id:6, name:"Custom Floral Tower",
+    desc:"Bespoke 3-tier masterpiece with hand-piped sugar flowers and your chosen palette.",
+    price:"From ₹2,500", img:"https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=500&q=80",
+    badge:"Custom", badgeClass:"", cat:"custom", stars:5
+  },
+  {
+    id:7, name:"Lemon Cloud Cake",
+    desc:"Light and airy lemon chiffon layered with Italian meringue and candied zest.",
+    price:"From ₹700", img:"https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&q=80",
+    badge:"Seasonal", badgeClass:"trending", cat:"birthday", stars:5
+  },
+  {
+    id:8, name:"Triple Choco Bento",
+    desc:"Mini chocolate explosion — three types of chocolate in one tiny perfect box.",
+    price:"From ₹400", img:"https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=500&q=80",
+    badge:"🍫 Choco Lover", badgeClass:"fresh", cat:"bento", stars:5
+  },
+  {
+    id:9, name:"Naked Wedding Cake",
+    desc:"Rustic elegance — semi-naked layers with seasonal berries and whipped cream.",
+    price:"From ₹1,400", img:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500&q=80",
+    badge:"Wedding", badgeClass:"", cat:"wedding", stars:5
+  },
+];
+
+const reviews = [
+  { name:"Lina Al-Hassan", date:"January 2025", text:"Absolutely the most stunning birthday cake I've ever seen. The taste matched the beauty — everyone was asking for the baker's contact! Will order again and again.", stars:5, img:"https://i.pravatar.cc/80?img=47" },
+  { name:"Sarah Mitchell", date:"February 2025", text:"Salma created our wedding cake and it was pure perfection. Three tiers of elegance — exactly what I described in my dream. Guests couldn't stop complimenting it.", stars:5, img:"https://i.pravatar.cc/80?img=5" },
+  { name:"Fatima Nour", date:"March 2025", text:"The bento cake for my daughter's birthday was so adorable! Tasted even better than it looked. Prompt delivery, beautiful packaging. 100% recommend!", stars:5, img:"https://i.pravatar.cc/80?img=32" },
+  { name:"Mia Thornton", date:"April 2025", text:"I've ordered chocolate cakes from many places — nothing compares. The ganache is rich, the sponge is perfectly moist. SalmaBakers is on another level!", stars:5, img:"https://i.pravatar.cc/80?img=44" },
+  { name:"Rania Khalid", date:"April 2025", text:"Custom floral cake for my anniversary. She nailed the exact colours from my Pinterest board. It looked like a professional florist made it. Magical!", stars:5, img:"https://i.pravatar.cc/80?img=9" },
+  { name:"Nour Emad", date:"May 2025", text:"The cupcakes were a huge hit at our office party. Fluffy, perfectly iced, and so flavourful. Everyone wants Salma's number now!", stars:5, img:"https://i.pravatar.cc/80?img=23" },
+];
+
+const instagramPosts = [
+  { src:"https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80", label:"Cake from @_salma_cake_baker" },
+  { src:"https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=80", label:"Cake from @_salma_cake_baker" },
+  { src:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80", label:"Cake from @_salma_cake_baker" },
+  { src:"https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80", label:"Cake from @_salma_cake_baker" },
+  { src:"https://images.unsplash.com/photo-1519869325930-281384150729?w=600&q=80", label:"Cake from @_salma_cake_baker" },
+  { src:"https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=600&q=80", label:"Cake from @_salma_cake_baker" },
+  { src:"https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80", label:"Cake from @_salma_cake_baker" },
+  { src:"https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=600&q=80", label:"Cake from @_salma_cake_baker" },
+  { src:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80", label:"Cake from @_salma_cake_baker" },
+];
+
+function renderCakes(filter='all') {
+  const grid = document.getElementById('cakesGrid');
+  const filtered = filter === 'all' ? cakes : cakes.filter(c => c.cat === filter);
+  grid.innerHTML = filtered.map(c => `
+    <div class="cake-card reveal">
+      <div class="cake-img-wrap">
+        <img src="${c.img}" alt="${c.name}" loading="lazy"/>
+        ${c.badge ? `<span class="cake-badge ${c.badgeClass}">${c.badge}</span>` : ''}
+      </div>
+      <div class="cake-body">
+        <div class="cake-stars">${'<span>★</span>'.repeat(c.stars)}</div>
+        <h3 class="cake-name">${c.name}</h3>
+        <p class="cake-desc">${c.desc}</p>
+        <div class="cake-footer">
+          <span class="cake-price">${c.price}</span>
+          <a href="#contact" class="cake-order-btn">Order</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+function filterCakes(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCakes(cat);
+}
+
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = instagramPosts.map(g => `
+    <div class="gallery-item reveal" onclick="openLightbox('${g.src}')">
+      <img src="${g.src}" alt="${g.label}" loading="lazy"/>
+      <div class="gallery-overlay"><span>${g.label}</span></div>
+    </div>
+  `).join('');
+}
+
+function renderReviews() {
+  const track = document.getElementById('reviewsTrack');
+  track.innerHTML = reviews.map(r => `
+    <div class="review-card">
+      <div class="review-stars">${'<span>★</span>'.repeat(r.stars)}</div>
+      <p class="review-text">${r.text}</p>
+      <div class="review-author">
+        <img class="review-avatar" src="${r.img}" alt="${r.name}"/>
+        <div>
+          <div class="review-name">${r.name}</div>
+          <div class="review-date">${r.date}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+let carouselPos = 0;
+function moveCarousel(dir) {
+  const track = document.getElementById('reviewsTrack');
+  const cards = track.querySelectorAll('.review-card');
+  const cardW = 340 + 24;
+  const max = (cards.length - Math.floor(track.parentElement.offsetWidth / cardW)) * cardW;
+  carouselPos = Math.min(Math.max(carouselPos + dir * cardW, 0), max);
+  track.style.transform = `translateX(-${carouselPos}px)`;
+}
+
+function openLightbox(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeLightbox(); });
+
+function createParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['#f2d9cb','#c9a96e','#d4937a','#fdf6ee','#e8d5a3'];
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*8+4;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*12+10}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+function observeReveal() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e,i) => {
+      if(e.isIntersecting){
+        setTimeout(() => e.target.classList.add('visible'), i*80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => obs.observe(el));
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+const mouseGlow = document.getElementById('mouse-glow');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX+'px';
+  cursor.style.top = e.clientY+'px';
+  cursorRing.style.left = e.clientX+'px';
+  cursorRing.style.top = e.clientY+'px';
+  mouseGlow.style.left = e.clientX+'px';
+  mouseGlow.style.top = e.clientY+'px';
+});
+document.querySelectorAll('a,button,.cake-card,.gallery-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    cursor.style.opacity = '.5';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    cursor.style.opacity = '1';
+  });
+});
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+
+const musicBtn = document.getElementById('music-btn');
+let playing = false;
+musicBtn.addEventListener('click', () => {
+  playing = !playing;
+  musicBtn.textContent = playing ? '🎶' : '🎵';
+  musicBtn.classList.toggle('playing', playing);
+});
+
+function submitForm(btn) {
+  btn.textContent = '✓ Request Sent — We\'ll be in touch!';
+  btn.style.background = '#25D366';
+  btn.style.color = '#fff';
+}
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2400);
+});
+
+createParticles();
+renderCakes();
+renderGallery();
+renderReviews();
+observeReveal();
+</script>
+</body>
+</html>
